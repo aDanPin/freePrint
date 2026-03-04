@@ -1,0 +1,12 @@
+namespace OpenPrint.Server.Models;
+
+public class Order
+{
+    public int Id { get; set; }
+    public string UserId { get; set; } = null!;
+    public short PrinterId { get; set; }
+    public string? Description { get; set; }
+    public string? FileToPrint { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public short Status { get; set; }
+}

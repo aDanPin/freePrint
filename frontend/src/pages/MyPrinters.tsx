@@ -1,0 +1,102 @@
+import { useEffect, useState } from 'react'
+import { api, type Printer, type Order, STATUS_MAP } from '../api'
+import PrinterMap from '../components/PrinterMap'
+
+export default function MyPrinters() {
+  const [printers, setPrinters] = useState<Printer[]>([])
+  const [ordersMap, setOrdersMap] = useState<Record<number, Order[]>>({})
+  const [openId, setOpenId] = useState<number | null>(null)
+  const [loc, setLoc] = useState<{ lat: number; lng: number } | null>(null)
+
+  const load = () => api.getMyPrinters().then(setPrinters)
+  useEffect(() => { load() }, [])
+
+  const handleAdd = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const fd = new FormData(e.currentTarget)
+    if (loc) { fd.set('lat', String(loc.lat)); fd.set('lng', String(loc.lng)) }
+    await api.addPrinter(fd)
+    e.currentTarget.reset()
+    setLoc(null)
+    load()
+  }
+
+  const handleDelete = async (id: number) => {
+    if (!confirm('Delete this printer?')) return
+    await api.deletePrinter(id)
+    load()
+  }
+
+  const toggleOrders = async (id: number) => {
+    if (openId === id) { setOpenId(null); return }
+    const orders = await api.getPrinterOrders(id)
+    setOrdersMap(m => ({ ...m, [id]: orders }))
+    setOpenId(id)
+  }
+
+  const updateStatus = async (orderId: number, status: number, printerId: number) => {
+    await api.updateOrderStatus(orderId, status)
+    const orders = await api.getPrinterOrders(printerId)
+    setOrdersMap(m => ({ ...m, [printerId]: orders }))
+  }
+
+  return (
+    <div className="page">
+      <h1>My Printers</h1>
+      <div className="split-layout">
+        <div className="list-col">
+          <form onSubmit={handleAdd} className="add-form">
+            <input name="name" placeholder="Printer name" required className="input-sm" />
+            <textarea name="description" placeholder="Description (optional)" rows={2} className="input-sm" />
+            <small className="muted">
+              {loc ? `Location: ${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)}` : 'Click the map to set location'}
+            </small>
+            <button type="submit" className="btn btn-sm">Add Printer</button>
+          </form>
+
+          {printers.length === 0 && <p className="muted">You have no printers yet.</p>}
+
+          {printers.map(p => (
+            <div key={p.id} className="card">
+              <div className="card-row">
+                <strong>{p.name}</strong>
+                <div className="btn-group">
+                  <button className="btn btn-outline btn-sm" onClick={() => toggleOrders(p.id)}>Orders</button>
+                  <button className="btn btn-danger btn-sm" onClick={() => handleDelete(p.id)}>Delete</button>
+                </div>
+              </div>
+              {p.description && <small className="muted">{p.description}</small>}
+
+              {openId === p.id && (
+                <div className="orders-panel">
+                  {(!ordersMap[p.id] || ordersMap[p.id].length === 0) ? (
+                    <small className="muted">No orders</small>
+                  ) : (
+                    ordersMap[p.id].map(o => (
+                      <div key={o.id} className="order-row">
+                        <small className="flex-1">{o.description ?? '—'}</small>
+                        <select
+                          value={o.status}
+                          onChange={e => updateStatus(o.id, Number(e.target.value), p.id)}
+                          className="select-sm"
+                        >
+                          {Object.entries(STATUS_MAP).map(([k, v]) => (
+                            <option key={k} value={k}>{v.text}</option>
+                          ))}
+                        </select>
+                        <small className="muted">{o.created}</small>
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+        <div className="map-col">
+          <PrinterMap printers={printers} onClick={(lat, lng) => setLoc({ lat, lng })} />
+        </div>
+      </div>
+    </div>
+  )
+}

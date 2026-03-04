@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+  <Project Path="frontend/frontend.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="OpenPrint.AppHost/OpenPrint.AppHost.csproj" />
+  <Project Path="OpenPrint.Server/OpenPrint.Server.csproj" />
+</Solution>
