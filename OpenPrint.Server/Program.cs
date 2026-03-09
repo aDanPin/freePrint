@@ -5,9 +5,7 @@ using OpenPrint.Server;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.AddServiceDefaults();
-builder.AddRedisClientBuilder("cache").WithOutputCache();
-
+builder.Services.AddOutputCache();
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
@@ -37,7 +35,6 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-app.MapDefaultEndpoints();
 app.UseFileServer();
 
 app.Run();

@@ -16,7 +16,6 @@ public class MyPrintersController(PrintersContext db) : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetMine(CancellationToken ct)
     {
-        return Ok();
         var printers = await db.Printers.Where(p => p.OwnerId == UserId).ToListAsync(ct);
         return Ok(printers.Select(p => new
         {
@@ -74,14 +73,11 @@ public class MyPrintersController(PrintersContext db) : ControllerBase
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
-        return Ok();
-        /*
         var printer = await db.Printers.FirstOrDefaultAsync(p => p.Id == id && p.OwnerId == UserId, ct);
         if (printer == null) return NotFound();
 
         db.Printers.Remove(printer);
         await db.SaveChangesAsync(ct);
         return Ok();
-    */
     }
 }
