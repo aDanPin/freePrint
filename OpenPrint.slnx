@@ -6,6 +6,5 @@
     <Build />
     <Deploy />
   </Project>
-  <Project Path="OpenPrint.AppHost/OpenPrint.AppHost.csproj" />
   <Project Path="OpenPrint.Server/OpenPrint.Server.csproj" />
 </Solution>

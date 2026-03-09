@@ -1,31 +1,32 @@
 services:
   postgres:
     image: postgis/postgis:17-3.5
-    environment:
-      POSTGRES_DB: openprint
-      POSTGRES_USER: openprint
-      POSTGRES_PASSWORD: openprint
     ports:
-      - "5432:5432"
+      - "5432:5432" # For PgAdmin connection
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
-      - pgdata:/var/lib/postgresql/data
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U openprint"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
+      - ./pgdata:/var/lib/postgresql/data
 
-  app:
-    build: .
-    ports:
-      - "8080:8080"
-    environment:
-      ASPNETCORE_ENVIRONMENT: Development
-      ConnectionStrings__OpenPrintDB: "Host=postgres;Database=openprint;Username=openprint;Password=openprint"
+  openprint.server:
+    image: ${DOCKER_REGISTRY-}openprintserver
+    build:
+      context: .
+      dockerfile: OpenPrint.Server/Dockerfile
     depends_on:
-      postgres:
-        condition: service_healthy
+      - postgres
+
+  frontend:
+    image: ${DOCKER_REGISTRY-}openprintfrontend
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - openprint.server
 
 volumes:
   pgdata:
