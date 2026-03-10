@@ -13,7 +13,7 @@ public class MyPrintersController(OpenprintContext db) : ControllerBase
 {
     string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-    [HttpGet]
+    [HttpGet("getmine")]
     public async Task<IActionResult> GetMine(CancellationToken ct)
     {
         var printers = await db.Printers.Where(p => p.OwnerId == UserId).ToListAsync(ct);

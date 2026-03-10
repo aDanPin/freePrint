@@ -1,8 +1,10 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace OpenPrint.Server.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/orders")]
 public class OrdersController(OpenprintContext db) : ControllerBase

@@ -29,7 +29,10 @@ export const STATUS_MAP: Record<number, { text: string; color: string }> = {
   2: { text: 'Canceled', color: '#dc3545' },
 }
 
-const json = (r: Response) => r.json()
+const json = (r: Response) => {
+  if (!r.ok) throw new Error(`HTTP ${r.status}`)
+  return r.json()
+}
 
 export const api = {
   getPrinters: (): Promise<Printer[]> => fetch('/api/printers').then(json),
@@ -54,7 +57,7 @@ export const api = {
       body: new URLSearchParams({ status: String(status) }),
     }),
 
-  getMyOrders: (): Promise<Order[]> => fetch('/api/my/orders').then(json),
+  getMyOrders: (): Promise<Order[]> => fetch('/api/my/orders/getmine').then(json),
 
   deleteOrder: (id: number) =>
     fetch(`/api/my/orders/${id}`, { method: 'DELETE' }),

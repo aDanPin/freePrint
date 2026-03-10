@@ -12,7 +12,7 @@ public class MyOrdersController(OpenprintContext db) : ControllerBase
 {
     string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-    [HttpGet]
+    [HttpGet("getmine")]
     public async Task<IActionResult> GetMine(CancellationToken ct)
     {
         return Ok(await db.Orders
@@ -20,7 +20,7 @@ public class MyOrdersController(OpenprintContext db) : ControllerBase
             .OrderByDescending(o => o.CreatedAt)
             .Select(o => new { o.Id, o.Description, o.Filetoprint, o.Status, o.PrinterId, Created = o.CreatedAt.ToString("g") })
             .ToListAsync(ct));
-        }
+    }
 
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
