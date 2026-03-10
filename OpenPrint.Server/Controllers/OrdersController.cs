@@ -5,7 +5,7 @@ namespace OpenPrint.Server.Controllers;
 
 [ApiController]
 [Route("api/orders")]
-public class OrdersController(PrintersContext db) : ControllerBase
+public class OrdersController(OpenprintContext db) : ControllerBase
 {
     [HttpPost]
     public async Task<IActionResult> Create(CancellationToken ct)
@@ -33,7 +33,7 @@ public class OrdersController(PrintersContext db) : ControllerBase
             UserId = userId,
             PrinterId = printerId,
             Description = description,
-            FileToPrint = filePath,
+            Filetoprint = filePath,
             Status = 0
         };
         db.Orders.Add(order);

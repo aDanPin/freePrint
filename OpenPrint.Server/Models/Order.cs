@@ -13,7 +13,7 @@ public partial class Order
 
     public string? Description { get; set; }
 
-    public string? FileToPrint { get; set; }
+    public string? Filetoprint { get; set; }
 
     public DateTime CreatedAt { get; set; }
 

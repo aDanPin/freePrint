@@ -37,7 +37,7 @@ export const api = {
   createOrder: (data: FormData) =>
     fetch('/api/orders', { method: 'POST', body: data }),
 
-  getMyPrinters: (): Promise<Printer[]> => fetch('/api/my/printers').then(json),
+  getMyPrinters: (): Promise<Printer[]> => fetch('/api/my/printers/getmine').then(json),
 
   addPrinter: (data: FormData) =>
     fetch('/api/my/printers', { method: 'POST', body: data }),

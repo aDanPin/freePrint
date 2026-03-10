@@ -4,13 +4,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace OpenPrint.Server;
 
-public partial class PrintersContext : DbContext
+public partial class OpenprintContext : DbContext
 {
-    public PrintersContext()
+    public OpenprintContext()
     {
     }
 
-    public PrintersContext(DbContextOptions<PrintersContext> options)
+    public OpenprintContext(DbContextOptions<OpenprintContext> options)
         : base(options)
     {
     }
@@ -21,7 +21,11 @@ public partial class PrintersContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.HasPostgresExtension("postgis");
+        modelBuilder
+            .HasPostgresExtension("fuzzystrmatch")
+            .HasPostgresExtension("postgis")
+            .HasPostgresExtension("tiger", "postgis_tiger_geocoder")
+            .HasPostgresExtension("topology", "postgis_topology");
 
         modelBuilder.Entity<Order>(entity =>
         {
@@ -36,9 +40,9 @@ public partial class PrintersContext : DbContext
             entity.Property(e => e.Description)
                 .HasMaxLength(255)
                 .HasColumnName("description");
-            entity.Property(e => e.FileToPrint)
+            entity.Property(e => e.Filetoprint)
                 .HasMaxLength(500)
-                .HasColumnName("file_to_print");
+                .HasColumnName("filetoprint");
             entity.Property(e => e.PrinterId).HasColumnName("printer_id");
             entity.Property(e => e.Status).HasColumnName("status");
             entity.Property(e => e.UserId)

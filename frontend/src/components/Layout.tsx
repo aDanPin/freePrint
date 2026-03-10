@@ -20,7 +20,10 @@ export default function Layout() {
         </nav>
         <div className="auth-area">
           {user?.authenticated ? (
-            <span className="user-name">{user.name}</span>
+            <>
+              <span className="user-name">{user.name}</span>
+              <a href="/api/auth/logout" className="login-link">Logout</a>
+            </>
           ) : (
             <a href="/api/auth/login" className="login-link">Login</a>
           )}

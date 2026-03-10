@@ -9,7 +9,7 @@ namespace OpenPrint.Server.Controllers;
 [Authorize]
 [ApiController]
 [Route("api/my/printers")]
-public class MyPrintersController(PrintersContext db) : ControllerBase
+public class MyPrintersController(OpenprintContext db) : ControllerBase
 {
     string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 

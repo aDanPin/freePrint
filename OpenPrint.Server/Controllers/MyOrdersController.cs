@@ -8,7 +8,7 @@ namespace OpenPrint.Server.Controllers;
 [Authorize]
 [ApiController]
 [Route("api/my/orders")]
-public class MyOrdersController(PrintersContext db) : ControllerBase
+public class MyOrdersController(OpenprintContext db) : ControllerBase
 {
     string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
@@ -18,7 +18,7 @@ public class MyOrdersController(PrintersContext db) : ControllerBase
         return Ok(await db.Orders
             .Where(o => o.UserId == UserId)
             .OrderByDescending(o => o.CreatedAt)
-            .Select(o => new { o.Id, o.Description, o.FileToPrint, o.Status, o.PrinterId, Created = o.CreatedAt.ToString("g") })
+            .Select(o => new { o.Id, o.Description, o.Filetoprint, o.Status, o.PrinterId, Created = o.CreatedAt.ToString("g") })
             .ToListAsync(ct));
         }
 

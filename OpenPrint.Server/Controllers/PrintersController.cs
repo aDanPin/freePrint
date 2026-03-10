@@ -5,7 +5,7 @@ namespace OpenPrint.Server.Controllers;
 
 [ApiController]
 [Route("api/printers")]
-public class PrintersController(PrintersContext db) : ControllerBase
+public class PrintersController(OpenprintContext db) : ControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> GetAll(CancellationToken ct)
