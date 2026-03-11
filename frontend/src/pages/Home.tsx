@@ -5,6 +5,7 @@ import PrinterMap from '../components/PrinterMap'
 export default function Home() {
   const [printers, setPrinters] = useState<Printer[]>([])
   const [expandedId, setExpandedId] = useState<number | null>(null)
+  const [flash, setFlash] = useState(false)
 
   useEffect(() => { api.getPrinters().then(setPrinters) }, [])
 
@@ -13,13 +14,15 @@ export default function Home() {
     const form = new FormData(e.currentTarget)
     form.set('printerId', String(printerId))
     await api.createOrder(form)
-    e.currentTarget.reset()
     setExpandedId(null)
+    setFlash(true)
+    setTimeout(() => setFlash(false), 2000)
   }
 
   return (
     <div className="page">
       <h1>Printers</h1>
+      {flash && <div className="flash-success">Order created.</div>}
       <div className="split-layout">
         <div className="list-col">
           {printers.map(p => (
