@@ -75,6 +75,7 @@ export default function MyPrinters() {
                     ordersMap[p.id].map(o => (
                       <div key={o.id} className="order-row">
                         <small className="flex-1">{o.description ?? '—'}</small>
+                        {o.filetoprint && <a href={o.filetoprint} download className="btn btn-outline btn-sm">Download</a>}
                         <select
                           value={o.status}
                           onChange={e => updateStatus(o.id, Number(e.target.value), p.id)}

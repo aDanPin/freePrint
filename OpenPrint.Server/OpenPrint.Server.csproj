@@ -21,4 +21,12 @@
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.0" />
   </ItemGroup>
+  <Target Name="BuildFrontend" BeforeTargets="Build" Condition="!Exists('wwwroot/index.html') Or '$(BuildingInsideVisualStudio)' == 'true'">
+    <Exec Command="npm install" WorkingDirectory="../frontend" />
+    <Exec Command="npm run build" WorkingDirectory="../frontend" />
+    <ItemGroup>
+      <FrontendFiles Include="../frontend/dist/**/*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(FrontendFiles)" DestinationFolder="wwwroot/%(RecursiveDir)" />
+  </Target>
 </Project>

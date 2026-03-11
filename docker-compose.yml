@@ -20,20 +20,13 @@ services:
     depends_on:
       - postgres
     environment:
+      - ASPNETCORE_HTTP_PORTS=8080
       - ConnectionStrings__OpenPrintDB=Host=postgres;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
       - Auth0__Domain=${AUTH0_DOMAIN}
       - Auth0__ClientId=${AUTH0_CLIENT_ID}
       - Auth0__ClientSecret=${AUTH0_CLIENT_SECRET}
-
-  frontend:
-    image: ${DOCKER_REGISTRY-}openprintfrontend
-    build:
-      context: .
-      dockerfile: frontend/Dockerfile
-    ports:
-      - "3000:80"
-    depends_on:
-      - openprint.server
+    volumes:
+      - ./uploads:/app/wwwroot/uploads
 
 volumes:
   pgdata:

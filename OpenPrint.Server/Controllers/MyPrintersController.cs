@@ -52,7 +52,7 @@ public class MyPrintersController(OpenprintContext db) : ControllerBase
         return Ok(await db.Orders
             .Where(o => o.PrinterId == id)
             .OrderByDescending(o => o.CreatedAt)
-            .Select(o => new { o.Id, o.Description, o.Status, Created = o.CreatedAt.ToString("g") })
+            .Select(o => new { o.Id, o.Description, o.Filetoprint, o.Status, Created = o.CreatedAt.ToString("g") })
             .ToListAsync(ct));
     }
 

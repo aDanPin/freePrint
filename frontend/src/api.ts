@@ -11,7 +11,7 @@ export interface Printer {
 export interface Order {
   id: number
   description?: string
-  fileToPrint?: string
+  filetoprint?: string
   status: number
   printerId: number
   created: string
