@@ -16,17 +16,20 @@ services:
       context: .
       dockerfile: OpenPrint.Server/Dockerfile
     ports:
-      - "8080:8080"
+      - "443:8443"
     depends_on:
       - postgres
     environment:
-      - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_URLS=https://+:8443
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/app/certs/cert.pem
+      - ASPNETCORE_Kestrel__Certificates__Default__KeyPath=/app/certs/key.pem
       - ConnectionStrings__OpenPrintDB=Host=postgres;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
       - Auth0__Domain=${AUTH0_DOMAIN}
       - Auth0__ClientId=${AUTH0_CLIENT_ID}
       - Auth0__ClientSecret=${AUTH0_CLIENT_SECRET}
     volumes:
       - ./uploads:/app/wwwroot/uploads
+      - ./certs:/app/certs:ro
 
 volumes:
   pgdata:

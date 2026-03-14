@@ -30,6 +30,7 @@ builder.Services
 builder.Services.ConfigureApplicationCookie(o =>
 {
     o.Cookie.HttpOnly = true;
+    o.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     o.Cookie.SameSite = SameSiteMode.Lax;
     o.ExpireTimeSpan = TimeSpan.FromHours(8);
     o.SlidingExpiration = true;
@@ -41,14 +42,17 @@ app.UseForwardedHeaders(new ForwardedHeadersOptions
 {
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
 });
+
+app.UseHttpsRedirection();
 app.UseExceptionHandler();
+
 if (app.Environment.IsDevelopment()) app.MapOpenApi();
 
 app.UseOutputCache();
 app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapControllers();
+
 app.UseFileServer();
 var provider = new FileExtensionContentTypeProvider();
 provider.Mappings[".stl"]   = "model/stl";
@@ -57,13 +61,13 @@ provider.Mappings[".obj"]   = "model/obj";
 provider.Mappings[".gcode"] = "text/x-gcode";
 provider.Mappings[".step"]  = "model/step";
 provider.Mappings[".stp"]   = "model/step";
-
 app.UseStaticFiles(new StaticFileOptions
 {
     FileProvider = new PhysicalFileProvider(Path.Combine(app.Environment.ContentRootPath, "wwwroot", "uploads")),
     RequestPath = "/uploads",
     ContentTypeProvider = provider
 });
+
 app.MapFallbackToFile("index.html");
 
 app.Run();
