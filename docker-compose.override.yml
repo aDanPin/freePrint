@@ -1,0 +1,7 @@
+services:
+  openprint.server:
+    ports:
+      - "80:8080"
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ASPNETCORE_ENVIRONMENT=Development

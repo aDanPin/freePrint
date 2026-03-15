@@ -30,7 +30,7 @@ builder.Services
 builder.Services.ConfigureApplicationCookie(o =>
 {
     o.Cookie.HttpOnly = true;
-    o.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    o.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
     o.Cookie.SameSite = SameSiteMode.Lax;
     o.ExpireTimeSpan = TimeSpan.FromHours(8);
     o.SlidingExpiration = true;
@@ -43,10 +43,15 @@ app.UseForwardedHeaders(new ForwardedHeadersOptions
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
 });
 
-app.UseHttpsRedirection();
-app.UseExceptionHandler();
+if (app.Environment.IsProduction())  {
+    app.UseHttpsRedirection();
+}
 
-if (app.Environment.IsDevelopment()) app.MapOpenApi();
+if (app.Environment.IsDevelopment()) {
+    app.MapOpenApi();
+}
+
+app.UseExceptionHandler();
 
 app.UseOutputCache();
 app.UseAuthentication();
