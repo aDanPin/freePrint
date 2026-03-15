@@ -27,7 +27,7 @@ services:
       - Auth0__ClientId=${AUTH0_CLIENT_ID}
       - Auth0__ClientSecret=${AUTH0_CLIENT_SECRET}
     volumes:
-      - ./uploads:/app/wwwroot/uploads
+      - ./uploads:/app/uploads
       - ./certs:/app/certs:ro
 
 volumes:

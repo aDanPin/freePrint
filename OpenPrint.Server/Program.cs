@@ -1,7 +1,5 @@
 using Auth0.AspNetCore.Authentication;
 using Microsoft.AspNetCore.HttpOverrides;
-using Microsoft.AspNetCore.StaticFiles;
-using Microsoft.Extensions.FileProviders;
 using Microsoft.EntityFrameworkCore;
 using OpenPrint.Server;
 
@@ -59,19 +57,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.UseFileServer();
-var provider = new FileExtensionContentTypeProvider();
-provider.Mappings[".stl"]   = "model/stl";
-provider.Mappings[".3mf"]   = "model/3mf";
-provider.Mappings[".obj"]   = "model/obj";
-provider.Mappings[".gcode"] = "text/x-gcode";
-provider.Mappings[".step"]  = "model/step";
-provider.Mappings[".stp"]   = "model/step";
-app.UseStaticFiles(new StaticFileOptions
-{
-    FileProvider = new PhysicalFileProvider(Path.Combine(app.Environment.ContentRootPath, "wwwroot", "uploads")),
-    RequestPath = "/uploads",
-    ContentTypeProvider = provider
-});
 
 app.MapFallbackToFile("index.html");
 
