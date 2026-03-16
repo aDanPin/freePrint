@@ -5,12 +5,12 @@ namespace OpenPrint.Server.Controllers;
 
 [ApiController]
 [Route("api/printers")]
-public class PrintersController(OpenprintContext db) : ControllerBase
+public class PrintersController(OpenprintContext db) : SecuredController(db)
 {
     [HttpGet]
     public async Task<IActionResult> GetAll(CancellationToken ct)
     {
-        var printers = await db.Printers.Take(50).ToListAsync(ct);
+        var printers = await Db.Printers.Take(50).ToListAsync(ct);
         return Ok(printers.Select(p => new
         {
             p.Id, p.Name, p.Description, p.Status,

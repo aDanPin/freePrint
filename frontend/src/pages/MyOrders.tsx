@@ -37,7 +37,7 @@ export default function MyOrders() {
               <tr key={o.id}>
                 <td>{o.id}</td>
                 <td>{o.description}</td>
-                <td>{o.filetoprint && <a href={o.filetoprint} target="_blank" rel="noreferrer">View</a>}</td>
+                <td>{o.filetoprint && <a href={`/api/orders/${o.id}/file`} target="_blank" rel="noreferrer">View</a>}</td>
                 <td><StatusBadge status={o.status} /></td>
                 <td>{o.created}</td>
                 <td>

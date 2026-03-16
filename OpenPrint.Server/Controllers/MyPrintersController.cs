@@ -1,22 +1,20 @@
-using System.Security.Claims;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NetTopologySuite.Geometries;
+using Microsoft.AspNetCore.Authorization;
 
 namespace OpenPrint.Server.Controllers;
 
 [Authorize]
 [ApiController]
 [Route("api/my/printers")]
-public class MyPrintersController(OpenprintContext db) : ControllerBase
+public class MyPrintersController(OpenprintContext db) : SecuredController(db)
 {
-    string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
     [HttpGet("getmine")]
     public async Task<IActionResult> GetMine(CancellationToken ct)
     {
-        var printers = await db.Printers.Where(p => p.OwnerId == UserId).ToListAsync(ct);
+        var printers = await Db.Printers.Where(p => p.OwnerId == UserId).ToListAsync(ct);
         return Ok(printers.Select(p => new
         {
             p.Id, p.Name, p.Description, p.Status,
@@ -41,15 +39,17 @@ public class MyPrintersController(OpenprintContext db) : ControllerBase
             Location = new Point(lng, lat) { SRID = 4326 },
             OwnerId = UserId
         };
-        db.Printers.Add(printer);
-        await db.SaveChangesAsync(ct);
+        Db.Printers.Add(printer);
+        await Db.SaveChangesAsync(ct);
         return Created($"/api/my/printers/{printer.Id}", new { printer.Id });
     }
 
     [HttpGet("{id:int}/orders")]
     public async Task<IActionResult> GetOrders(int id, CancellationToken ct)
     {
-        return Ok(await db.Orders
+        if (!await IsUserOwnerOfPrinter(id, ct)) return Forbid();
+
+        return Ok(await Db.Orders
             .Where(o => o.PrinterId == id)
             .OrderByDescending(o => o.CreatedAt)
             .Select(o => new { o.Id, o.Description, o.Filetoprint, o.Status, Created = o.CreatedAt.ToString("g") })
@@ -59,25 +59,29 @@ public class MyPrintersController(OpenprintContext db) : ControllerBase
     [HttpPut("orders/{id:int}/status")]
     public async Task<IActionResult> UpdateOrderStatus(int id, CancellationToken ct)
     {
+        if (!await IsUserOwnerOfPrinter(id, ct)) return Forbid();
+
         var form = await Request.ReadFormAsync(ct);
         short.TryParse(form["status"], out var status);
 
-        var order = await db.Orders.FindAsync(new object[] { id }, ct);
+        var order = await Db.Orders.FindAsync(new object[] { id }, ct);
         if (order == null) return NotFound();
 
         order.Status = status;
-        await db.SaveChangesAsync(ct);
+        await Db.SaveChangesAsync(ct);
         return Ok();
     }
 
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
-        var printer = await db.Printers.FirstOrDefaultAsync(p => p.Id == id && p.OwnerId == UserId, ct);
+        if (!await IsUserOwnerOfPrinter(id, ct)) return Forbid();
+
+        var printer = await Db.Printers.FirstOrDefaultAsync(p => p.Id == id && p.OwnerId == UserId, ct);
         if (printer == null) return NotFound();
 
-        db.Printers.Remove(printer);
-        await db.SaveChangesAsync(ct);
+        Db.Printers.Remove(printer);
+        await Db.SaveChangesAsync(ct);
         return Ok();
     }
 }
