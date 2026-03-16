@@ -73,19 +73,28 @@ export default function MyPrinters() {
                     <small className="muted">No orders</small>
                   ) : (
                     ordersMap[p.id].map(o => (
-                      <div key={o.id} className="order-row">
-                        <small className="flex-1">{o.description ?? '—'}</small>
-                        {o.filetoprint && <a href={`/api/orders/${o.id}/file`} download={`${o.id}_${p.name}${o.filetoprint.substring(o.filetoprint.lastIndexOf('.'))}`} className="btn btn-outline btn-sm">Download</a>}
-                        <select
-                          value={o.status}
-                          onChange={e => updateStatus(o.id, Number(e.target.value), p.id)}
-                          className="select-sm"
-                        >
-                          {Object.entries(STATUS_MAP).map(([k, v]) => (
-                            <option key={k} value={k}>{v.text}</option>
-                          ))}
-                        </select>
-                        <small className="muted">{o.created}</small>
+                      <div key={o.id} className="order-card">
+                        <div className="order-card-header">
+                          <span className="order-id">#{o.id}</span>
+                          <span className="muted">{o.created}</span>
+                          <select
+                            value={o.status}
+                            onChange={e => updateStatus(o.id, Number(e.target.value), p.id)}
+                            className="select-sm"
+                          >
+                            {Object.entries(STATUS_MAP).map(([k, v]) => (
+                              <option key={k} value={k}>{v.text}</option>
+                            ))}
+                          </select>
+                        </div>
+                        {o.filetoprint && (
+                          <div className="order-card-actions">
+                            <a href={`/api/orders/${o.id}/file`} download={`${o.id}_${p.name}${o.filetoprint.substring(o.filetoprint.lastIndexOf('.'))}`} className="btn btn-outline btn-sm">Download</a>
+                          </div>
+                        )}
+                        <div className="order-card-desc">
+                          {o.description ?? '—'}
+                        </div>
                       </div>
                     ))
                   )}

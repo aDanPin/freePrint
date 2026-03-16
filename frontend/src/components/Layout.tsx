@@ -12,7 +12,7 @@ export default function Layout() {
   return (
     <div className="app-container">
       <header className="navbar">
-        <Link to="/" className="brand">OpenPrint</Link>
+        <Link to="/" className="brand">3DPrint.uy</Link>
         <nav className="nav-links">
           <Link to="/">Home</Link>
           <Link to="/my-printers">My Printers</Link>

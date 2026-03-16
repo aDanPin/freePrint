@@ -85,7 +85,12 @@
   gap: 1.5rem;
 }
 
-.list-col { display: flex; flex-direction: column; gap: 0.5rem; }
+.list-col { display: flex; flex-direction: column; gap: 0.5rem; max-height: calc(100vh - 8rem); overflow-y: auto; }
+.list-col::-webkit-scrollbar { width: 6px; }
+.list-col::-webkit-scrollbar-track { background: transparent; }
+.list-col::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+.list-col::-webkit-scrollbar-thumb:hover { background: #cbd5e0; }
+.list-col { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 .map-col { position: sticky; top: 1.5rem; align-self: start; }
 
 /* Cards */
@@ -135,6 +140,9 @@
   font-size: 0.85rem;
   outline: none;
   width: 100%;
+  background: #fff;
+  color: var(--text);
+  resize: vertical;
 }
 
 .input-sm:focus { border-color: var(--primary); }
@@ -144,7 +152,20 @@
   border-radius: 4px;
   padding: 0.2rem 0.4rem;
   font-size: 0.8rem;
+  background: #fff;
+  color: var(--text);
 }
+
+.select-sm-right {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.8rem;
+  align-self: right;
+  background: #fff;
+  color: var(--text);
+}
+
 
 /* Forms */
 .order-form, .add-form {
@@ -154,13 +175,14 @@
   margin-top: 0.35rem;
 }
 
-.order-form {
-  flex-direction: row;
-  flex-wrap: wrap;
+.order-form .form-row {
+  display: flex;
+  gap: 0.4rem;
   align-items: center;
 }
 
 .order-form .input-sm { max-width: 200px; width: auto; }
+.order-form textarea.input-sm { max-width: none; }
 
 /* Orders panel */
 .orders-panel {
@@ -172,12 +194,52 @@
   gap: 0.35rem;
 }
 
-.order-row {
+.description-row {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.25rem 0;
-  border-bottom: 1px solid var(--border);
+}
+
+.description-row > * {
+  width: auto;
+  flex: none;
+}
+
+.order-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: var(--bg);
+}
+
+.order-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.order-card-header .order-id {
+  font-weight: 600;
+  margin-right: auto;
+}
+
+.order-card-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.order-card-desc {
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.5rem;
+  min-height: 3rem;
 }
 
 .flex-1 { flex: 1; }
@@ -207,6 +269,7 @@
 
 /* Utils */
 .muted { color: var(--muted); }
+.muted-right { color: var(--muted); align: right; }
 .flash-success { padding: 0.5rem 1rem; background: var(--success); color: #fff; border-radius: 6px; text-align: center; margin-bottom: 0.75rem; }
 
 /* Responsive */

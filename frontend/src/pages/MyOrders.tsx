@@ -26,9 +26,8 @@ export default function MyOrders() {
             <tr>
               <th>Id</th>
               <th>Description</th>
-              <th>File</th>
-              <th>Status</th>
               <th>Created</th>
+              <th>Status</th>
               <th></th>
             </tr>
           </thead>
@@ -37,9 +36,8 @@ export default function MyOrders() {
               <tr key={o.id}>
                 <td>{o.id}</td>
                 <td>{o.description}</td>
-                <td>{o.filetoprint && <a href={`/api/orders/${o.id}/file`} target="_blank" rel="noreferrer">View</a>}</td>
-                <td><StatusBadge status={o.status} /></td>
                 <td>{o.created}</td>
+                <td><StatusBadge status={o.status} /></td>
                 <td>
                   <button className="btn btn-danger btn-sm" onClick={() => handleDelete(o.id)}>Delete</button>
                 </td>

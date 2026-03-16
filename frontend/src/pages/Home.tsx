@@ -53,9 +53,13 @@ export default function Home() {
               {p.description && <small className="muted">{p.description}</small>}
               {expandedId === p.id && (
                 <form onSubmit={e => handleSubmit(e, p.id)} className="order-form">
-                  <input name="description" placeholder="Description" className="input-sm" />
-                  <input name="file" type="file" accept={ALLOWED_EXT.map(e => '.' + e).join(',')} className="input-sm" required />
-                  <button type="submit" className="btn btn-success btn-sm">Submit</button>
+                  <div className="form-row">
+                    <input name="file" type="file" accept={ALLOWED_EXT.map(e => '.' + e).join(',')} className="input-sm" required />
+                    <button type="submit" className="btn btn-success btn-sm" style={{ marginLeft: 'auto' }}>Submit</button>
+                  </div>
+                  <div className="form-row">
+                    <textarea name="description" placeholder="Description" className="input-sm" rows={5} style={{ width: '100%' }} />
+                  </div>
                 </form>
               )}
             </div>

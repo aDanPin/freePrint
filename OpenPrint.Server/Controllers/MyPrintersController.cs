@@ -59,7 +59,7 @@ public class MyPrintersController(OpenprintContext db) : SecuredController(db)
     [HttpPut("orders/{id:int}/status")]
     public async Task<IActionResult> UpdateOrderStatus(int id, CancellationToken ct)
     {
-        if (!await IsUserOwnerOfPrinter(id, ct)) return Forbid();
+        if (!await IsUserOwnerOfPrinterOrOrder(id, ct)) return Forbid();
 
         var form = await Request.ReadFormAsync(ct);
         short.TryParse(form["status"], out var status);
