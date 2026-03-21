@@ -41,10 +41,6 @@ app.UseForwardedHeaders(new ForwardedHeadersOptions
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
 });
 
-if (app.Environment.IsProduction())  {
-    app.UseHttpsRedirection();
-}
-
 if (app.Environment.IsDevelopment()) {
     app.MapOpenApi();
 }
