@@ -2,7 +2,6 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled AS base
 USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
-EXPOSE 8443
 
 FROM node:22-alpine AS frontend
 WORKDIR /app
@@ -28,5 +27,6 @@ COPY --from=frontend /app/dist /app/publish/wwwroot
 # Этот этап используется в рабочей среде или при запуске из VS в обычном режиме (по умолчанию, когда конфигурация отладки не используется)
 FROM base AS final
 WORKDIR /app
+ENV PORT=8080
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "OpenPrint.Server.dll"]

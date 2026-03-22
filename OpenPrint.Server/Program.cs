@@ -5,6 +5,10 @@ using OpenPrint.Server;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var port = Environment.GetEnvironmentVariable("PORT");
+if (port != null)
+    builder.WebHost.UseUrls($"http://+:{port}");
+
 builder.Services.AddOutputCache();
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
