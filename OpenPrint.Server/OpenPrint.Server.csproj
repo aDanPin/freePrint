@@ -21,7 +21,7 @@
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.0" />
   </ItemGroup>
-  <Target Name="BuildFrontend" BeforeTargets="Build" Condition="!Exists('wwwroot/index.html') Or '$(BuildingInsideVisualStudio)' == 'true'">
+  <Target Name="BuildFrontend" BeforeTargets="Build" Condition="'$(DOTNET_RUNNING_IN_CONTAINER)' != 'true' And (!Exists('wwwroot/index.html') Or '$(BuildingInsideVisualStudio)' == 'true')">
     <Exec Command="npm install" WorkingDirectory="../frontend" />
     <Exec Command="npm run build" WorkingDirectory="../frontend" />
     <ItemGroup>
