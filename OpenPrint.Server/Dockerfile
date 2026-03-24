@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble AS base
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled AS base
 WORKDIR /app
 EXPOSE 8080
 
@@ -28,6 +28,4 @@ FROM base AS final
 WORKDIR /app
 ENV PORT=8080
 COPY --from=publish /app/publish .
-RUN mkdir -p /app/uploads && chown $APP_UID /app/uploads
-USER $APP_UID
 ENTRYPOINT ["dotnet", "OpenPrint.Server.dll"]
