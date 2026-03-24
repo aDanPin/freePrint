@@ -1,6 +1,6 @@
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled AS base
-USER $APP_UID
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble AS base
 WORKDIR /app
+RUN mkdir -p /app/uploads
 EXPOSE 8080
 
 FROM node:22-alpine AS frontend
@@ -24,7 +24,6 @@ ARG BUILD_CONFIGURATION=Release
 RUN dotnet publish "./OpenPrint.Server.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 COPY --from=frontend /app/dist /app/publish/wwwroot
 
-# Этот этап используется в рабочей среде или при запуске из VS в обычном режиме (по умолчанию, когда конфигурация отладки не используется)
 FROM base AS final
 WORKDIR /app
 ENV PORT=8080
