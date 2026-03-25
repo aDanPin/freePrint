@@ -27,7 +27,7 @@ export default function PrinterMap({ printers, onClick }: Props) {
 
   useEffect(() => {
     if (!ref.current || mapRef.current) return
-    mapRef.current = L.map(ref.current).setView([-34.9011, -56.1645], 13)
+    mapRef.current = L.map(ref.current, { attributionControl: false }).setView([-34.9011, -56.1645], 13)
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap',
     }).addTo(mapRef.current)
