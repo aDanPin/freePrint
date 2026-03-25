@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, type Printer, type AuthUser } from '../api'
 import PrinterMap from '../components/PrinterMap'
+import { useToast } from '../components/Toast'
 
 const ALLOWED_EXT = ['stl', 'obj', '3mf', 'step', 'gcode', 'stp']
 
@@ -8,8 +9,7 @@ export default function Home() {
   const [printers, setPrinters] = useState<Printer[]>([])
   const [user, setUser] = useState<AuthUser | null>(null)
   const [expandedId, setExpandedId] = useState<number | null>(null)
-  const [flash, setFlash] = useState(false)
-  const [error, setError] = useState('')
+  const toast = useToast()
 
   useEffect(() => {
     api.getPrinters().then(setPrinters)
@@ -18,17 +18,19 @@ export default function Home() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>, printerId: number) => {
     e.preventDefault()
-    setError('')
     const form = new FormData(e.currentTarget)
     const file = form.get('file') as File | null
-    if (!file || !file.name) return setError('File is required.')
+    if (!file || !file.name) return toast.error('File is required.')
     const ext = file.name.split('.').pop()?.toLowerCase() ?? ''
-    if (!ALLOWED_EXT.includes(ext)) return setError(`Allowed formats: ${ALLOWED_EXT.join(', ')}`)
+    if (!ALLOWED_EXT.includes(ext)) return toast.error(`Allowed formats: ${ALLOWED_EXT.join(', ')}`)
     form.set('printerId', String(printerId))
-    await api.createOrder(form)
-    setExpandedId(null)
-    setFlash(true)
-    setTimeout(() => setFlash(false), 2000)
+    try {
+      await api.createOrder(form)
+      setExpandedId(null)
+      toast.success('Order created')
+    } catch {
+      toast.error('Failed to create order')
+    }
   }
 
   const authenticated = user?.authenticated
@@ -36,8 +38,6 @@ export default function Home() {
   return (
     <div className="page">
       <h1>Printers</h1>
-      {flash && <div className="flash-success">Order created.</div>}
-      {error && <div className="flash-error">{error}</div>}
       <div className="split-layout">
         <div className="list-col">
           {printers.map(p => (
