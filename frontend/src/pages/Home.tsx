@@ -43,14 +43,14 @@ export default function Home() {
           {printers.map(p => (
             <div key={p.id} className="card">
               <div className="card-row">
-                <strong>{p.name}</strong>
+                <strong>{p.name.length > 130 ? p.name.slice(0, 130) + '…' : p.name}</strong>
                 {authenticated && (
                   <button className="btn btn-sm" onClick={() => setExpandedId(expandedId === p.id ? null : p.id)}>
                     Add Order
                   </button>
                 )}
               </div>
-              {p.description && <small className="muted">{p.description}</small>}
+              {p.description && <small className="muted">{p.description.length > 300 ? p.description.slice(0, 300) + '…' : p.description}</small>}
               {expandedId === p.id && (
                 <form onSubmit={e => handleSubmit(e, p.id)} className="order-form">
                   <div className="form-row">
