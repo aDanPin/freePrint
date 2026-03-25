@@ -1,30 +1,39 @@
 import { useEffect, useState } from 'react'
 import { api, type Printer, type Order, STATUS_MAP } from '../api'
 import PrinterMap from '../components/PrinterMap'
+import { useToast } from '../components/Toast'
 
 export default function MyPrinters() {
   const [printers, setPrinters] = useState<Printer[]>([])
   const [ordersMap, setOrdersMap] = useState<Record<number, Order[]>>({})
   const [openId, setOpenId] = useState<number | null>(null)
   const [loc, setLoc] = useState<{ lat: number; lng: number } | null>(null)
+  const toast = useToast()
 
   const load = () => api.getMyPrinters().then(setPrinters)
   useEffect(() => { load() }, [])
 
   const handleAdd = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const fd = new FormData(e.currentTarget)
+    const form = e.currentTarget
+    const fd = new FormData(form)
     if (loc) { fd.set('lat', String(loc.lat)); fd.set('lng', String(loc.lng)) }
-    await api.addPrinter(fd)
-    e.currentTarget.reset()
-    setLoc(null)
-    load()
+    try {
+      await api.addPrinter(fd)
+      form.reset()
+      setLoc(null)
+      await load()
+      toast.success('Printer has been created')
+    } catch { toast.error('Failed to add printer') }
   }
 
   const handleDelete = async (id: number) => {
     if (!confirm('Delete this printer?')) return
-    await api.deletePrinter(id)
-    load()
+    try {
+      await api.deletePrinter(id)
+      await load()
+      toast.success('Printer has been deleted')
+    } catch { toast.error('Failed to delete printer') }
   }
 
   const toggleOrders = async (id: number) => {
