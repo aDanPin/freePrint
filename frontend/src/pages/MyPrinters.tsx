@@ -68,13 +68,13 @@ export default function MyPrinters() {
           {printers.map(p => (
             <div key={p.id} className="card">
               <div className="card-row">
-                <strong>{p.name}</strong>
+                <strong>{p.name.length > 130 ? p.name.slice(0, 130) + '…' : p.name}</strong>
                 <div className="btn-group">
                   <button className="btn btn-outline btn-sm" onClick={() => toggleOrders(p.id)}>Orders</button>
                   <button className="btn btn-danger btn-sm" onClick={() => handleDelete(p.id)}>Delete</button>
                 </div>
               </div>
-              {p.description && <small className="muted">{p.description}</small>}
+              {p.description && <small className="muted">{p.description.length > 300 ? p.description.slice(0, 300) + '…' : p.description}</small>}
 
               {openId === p.id && (
                 <div className="orders-panel">
