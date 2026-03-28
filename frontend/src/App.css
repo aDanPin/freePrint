@@ -38,6 +38,11 @@
   text-decoration: none;
 }
 
+.brand img {
+  object-fit: cover;
+  border-radius: 4px;
+}
+
 .nav-links {
   display: flex;
   gap: 1rem;
