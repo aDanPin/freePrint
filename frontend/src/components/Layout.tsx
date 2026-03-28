@@ -12,7 +12,10 @@ export default function Layout() {
   return (
     <div className="app-container">
       <header className="navbar">
-        <Link to="/" className="brand">TDPHub.uy</Link>
+        <Link to="/" className="brand">
+          <img src="/logo.png" alt="OpenPrint" width="28" height="28" />
+          OpenPrint
+        </Link>
         <nav className="nav-links">
           <Link to="/">Home</Link>
           <Link to="/my-printers">My Printers</Link>
