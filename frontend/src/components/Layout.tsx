@@ -13,8 +13,8 @@ export default function Layout() {
     <div className="app-container">
       <header className="navbar">
         <Link to="/" className="brand">
-          <img src="/logo.png" alt="OpenPrint" width="28" height="28" />
-          OpenPrint
+          <img src="/logo.png" alt="TDPHUB Uruguay" width="28" height="28" />
+          TDPHUB Uruguay
         </Link>
         <nav className="nav-links">
           <Link to="/">Home</Link>
