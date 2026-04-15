@@ -16,8 +16,12 @@ export default function MyPrinters() {
 
   const load = () => api.getMyPrinters().then(setPrinters)
   useEffect(() => {
-    load()
-    api.getMe().then(setUser).catch(() => {})
+    api.getMe()
+      .then(u => {
+        setUser(u)
+        if (u.authenticated) return load()
+      })
+      .catch(() => {})
   }, [])
 
   const handleAddPrinterClick = () => {

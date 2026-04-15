@@ -6,7 +6,13 @@ export default function MyOrders() {
   const [orders, setOrders] = useState<Order[]>([])
 
   const load = () => api.getMyOrders().then(setOrders)
-  useEffect(() => { load() }, [])
+  useEffect(() => {
+    api.getMe()
+      .then(u => {
+        if (u.authenticated) return load()
+      })
+      .catch(() => {})
+  }, [])
 
   const handleDelete = async (id: number) => {
     if (!confirm('Delete this order?')) return
